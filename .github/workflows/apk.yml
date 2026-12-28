@@ -14,7 +14,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -o buddy.zip -d proj
+      - run: |
+          for f in buddy.zip extra*.zip; do
+            if [ -f "$f" ]; then unzip -o "$f" -d proj; fi
+          done
       - run: gradle -p proj assembleDebug
       - uses: actions/upload-artifact@v4
         with:
