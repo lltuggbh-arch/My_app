@@ -16,7 +16,7 @@ jobs:
           gradle-version: '8.9'
       - run: |
           for f in buddy.zip extra*.zip; do
-            if [ -f "$f" ]; then unzip -o "$f" -d proj; fi
+            if [ -f "$f" ]; then echo "== $f"; unzip -o "$f" -d proj; fi
           done
       - run: gradle -p proj assembleDebug
       - uses: actions/upload-artifact@v4
